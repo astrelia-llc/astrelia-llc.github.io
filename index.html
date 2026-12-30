@@ -1,1498 +1,242 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>合同会社Astrelia（アストレリア）公式サイト｜携帯販売促進イベント運営・店舗販売支援</title>
-    <meta name="description" content="合同会社Astrelia（アストレリア）は、商業施設での携帯電話・通信サービスの販売促進イベント運営、店舗販売支援、人材育成、ホームクリーニングを行う会社です。埼玉・東京・千葉・神奈川を中心に対応。イベント開催のご相談、採用応募もお気軽にどうぞ。">
-    <style>
-        @font-face {
-            font-family: "Noto Sans JP";
-            font-style: normal;
-            font-weight: 400;
-            font-display: swap;
-            src: url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;800&display=swap");
-        }
-
-        :root {
-            --bg: #0d0d0d;
-            --ink: #f4f1ea;
-            --paper: #ffffff;
-            --pink: #1a1a1a;
-            --gold: #d9a521;
-            --gold2: #f0c14b;
-            --muted: #a9a49a;
-            --line: #2a2a2a;
-            --dark: #141414;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 76px;
-        }
-
-        body {
-            margin: 0;
-            background: var(--paper);
-            color: #1d1b18;
-            font: 16px/1.85 "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-            overflow-x: clip;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-            height: auto;
-        }
-
-        .wrap {
-            width: min(1160px, calc(100% - 40px));
-            margin: 0 auto;
-        }
-
-        .band {
-            padding: clamp(56px, 8vw, 104px) 0;
-        }
-
-        .band.dark {
-            background: var(--bg);
-            color: var(--ink);
-        }
-
-        .band.gray {
-            background: #f4f3f0;
-        }
-
-        .kicker {
-            color: var(--gold);
-            font-weight: 700;
-            font-size: 14px;
-            margin: 0 0 10px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            letter-spacing: 0.06em;
-        }
-
-        .kicker::before {
-            content: "";
-            width: 28px;
-            height: 2px;
-            background: linear-gradient(90deg, var(--gold2), var(--gold));
-            flex: none;
-        }
-
-        h2 {
-            font-size: clamp(28px, 3.6vw, 42px);
-            line-height: 1.3;
-            margin: 0 0 18px;
-            font-weight: 800;
-            text-wrap: balance;
-        }
-
-        h3 {
-            font-size: 19px;
-            line-height: 1.5;
-            margin: 0 0 8px;
-        }
-
-        .lead {
-            max-width: 46em;
-            color: #55514a;
-            margin: 0 0 36px;
-        }
-
-        .dark .lead {
-            color: var(--muted);
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            min-height: 52px;
-            padding: 0 26px;
-            font-weight: 700;
-            text-decoration: none;
-            border: 2px solid var(--gold);
-            background: linear-gradient(135deg, #f0c14b 0%, #d9a521 55%, #b8860b 100%);
-            color: #111;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            border-color: transparent;
-        }
-
-        .btn::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -60%;
-            width: 40%;
-            height: 100%;
-            background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
-            transform: skewX(-20deg);
-            transition: left 0.6s ease;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(217, 165, 33, 0.35);
-        }
-
-        .btn:hover::after {
-            left: 120%;
-        }
-
-        .btn.ghost {
-            background: transparent;
-            color: #fff;
-            border-color: #fff;
-        }
-
-        .btn.ghost:hover {
-            background: #fff;
-            color: #111;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-        }
-
-        header.site {
-            position: sticky;
-            top: 0;
-            z-index: 20;
-            background: rgba(10, 10, 10, .95);
-            border-bottom: 1px solid transparent;
-            border-image: linear-gradient(90deg, transparent, rgba(217, 165, 33, .55), transparent) 1;
-            color: #fff;
-            transition: background 0.3s, box-shadow 0.3s;
-        }
-
-        header.site.scrolled {
-            background: rgba(8, 8, 8, .98);
-            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
-        }
-
-        .hd {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            min-height: 72px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: #fff;
-        }
-
-        .brand img {
-            width: 56px;
-            height: 41px;
-        }
-
-        .brand b {
-            font-size: 18px;
-            display: block;
-            line-height: 1.2;
-        }
-
-        .brand small {
-            font-size: 11px;
-            color: #aaa;
-        }
-
-        .nav {
-            display: flex;
-            gap: 22px;
-            align-items: center;
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        .nav a {
-            text-decoration: none;
-        }
-
-        .nav a:hover {
-            color: var(--gold2);
-        }
-
-        .nav .btn {
-            min-height: 42px;
-            padding: 0 18px;
-            font-size: 14px;
-        }
-
-        .hr {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-        }
-
-        .mbtn {
-            display: grid;
-            place-content: center;
-            gap: 6px;
-            width: 48px;
-            height: 48px;
-            border: 1px solid #555;
-            background: none;
-            cursor: pointer;
-            padding: 0;
-        }
-
-        .mbtn span {
-            display: block;
-            width: 22px;
-            height: 2px;
-            background: #fff;
-            transition: transform .2s, opacity .2s;
-        }
-
-        .mbtn[aria-expanded=true] span:nth-child(1) {
-            transform: translateY(8px) rotate(45deg);
-        }
-
-        .mbtn[aria-expanded=true] span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .mbtn[aria-expanded=true] span:nth-child(3) {
-            transform: translateY(-8px) rotate(-45deg);
-        }
-
-        .menu {
-            display: none;
-            position: absolute;
-            right: max(20px, calc((100% - 1200px)/2 + 20px));
-            top: calc(100% + 6px);
-            width: min(300px, calc(100% - 40px));
-            background: #0b0b0b;
-            border-bottom: 1px solid #222;
-            max-height: calc(100vh - 72px);
-            overflow-y: auto;
-        }
-
-        .menu.open {
-            display: block;
-        }
-
-        .mgrid {
-            display: grid;
-            grid-template-columns: 1fr !important;
-            gap: 32px;
-            padding: 28px 0 36px;
-        }
-
-        .mgrid a {
-            display: block;
-            padding: 11px 0;
-            border-bottom: 1px solid #222;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 700;
-            color: #eee;
-            line-height: 1.5;
-        }
-
-        .mgrid a:hover {
-            color: var(--gold2);
-        }
-
-        .mh {
-            color: var(--gold);
-            font-weight: 800;
-            font-size: 13px;
-            margin: 0 0 6px;
-        }
-
-        .mgrid a.mlink {
-            border: 1px solid var(--gold);
-            color: var(--gold2);
-            padding: 14px 16px;
-            margin-top: 8px;
-        }
-
-        .mnote {
-            color: #9a958c;
-            font-size: 13px;
-            margin: 10px 0 0;
-        }
-
-        footer {
-            background: #0a0a0a;
-            color: #9a958c;
-            padding: 40px 0;
-            font-size: 13px;
-            border-top: 1px solid transparent;
-            border-image: linear-gradient(90deg, transparent, rgba(217,165,33,.5), transparent) 1;
-        }
-
-        footer .brand {
-            margin-bottom: 12px;
-        }
-
-        .hero {
-            position: relative;
-            background: var(--bg);
-            color: #fff;
-            overflow: hidden;
-        }
-
-        .hero > img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: .42;
-            animation: kb 22s ease-out both;
-        }
-
-        @keyframes kb {
-            from { transform: scale(1.12); }
-            to { transform: scale(1); }
-        }
-
-        .hero::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, rgba(10,10,10,.92) 0, rgba(10,10,10,.55) 55%, rgba(10,10,10,.2));
-        }
-
-        .hero .wrap {
-            position: relative;
-            z-index: 1;
-            min-height: min(640px, 86vh);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 72px 0;
-        }
-
-        .hero h1 {
-            font-size: clamp(36px, 5.8vw, 70px);
-            line-height: 1.18;
-            margin: 0 0 20px;
-            font-weight: 800;
-            max-width: 12em;
-            text-wrap: balance;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(90deg, #f7d77a, #d9a521, #f7d77a);
-            background-size: 200% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: shine 6s linear infinite;
-        }
-
-        @keyframes shine {
-            to { background-position: -200% 0; }
-        }
-
-        .hero p {
-            max-width: 34em;
-            color: #e2ddd3;
-            font-size: 17px;
-            margin: 0 0 30px;
-        }
-
-        .cta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 34px;
-        }
-
-        .tags span {
-            border: 1px solid rgba(217,165,33,.55);
-            padding: 4px 12px;
-            font-size: 13px;
-            color: #ddd;
-            background: rgba(0,0,0,.25);
-            backdrop-filter: blur(2px);
-        }
-
-        .worry {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 14px;
-        }
-
-        .worry div {
-            background: #fff;
-            border: 1px solid #e3e0da;
-            padding: 22px;
-            font-weight: 700;
-            display: flex;
-            gap: 12px;
-            align-items: flex-start;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-        }
-
-        .worry div::before {
-            content: "✓";
-            color: var(--gold);
-            font-size: 20px;
-            line-height: 1.4;
-        }
-
-        .worry div:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 18px 40px rgba(0,0,0,.14);
-        }
-
-        .answer {
-            margin-top: 30px;
-            background: linear-gradient(90deg, #141414, #0d0d0d);
-            color: #fff;
-            padding: 24px 28px;
-            font-weight: 700;
-            font-size: 18px;
-            border-left: 4px solid var(--gold);
-        }
-
-        .answer b {
-            color: var(--gold2);
-        }
-
-        .svc {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0,1fr));
-            gap: 2px;
-            background: #2a2a2a;
-            border: 2px solid #2a2a2a;
-        }
-
-        .svc article {
-            background: #111;
-            padding: 32px;
-            transition: background 0.3s ease;
-        }
-
-        .svc article:hover {
-            background: #171513;
-        }
-
-        .svc .no {
-            color: var(--gold);
-            font-weight: 800;
-            font-size: 13px;
-        }
-
-        .svc h3 {
-            color: #fff;
-            font-size: 22px;
-        }
-
-        .svc p {
-            color: #c9c3b8;
-            margin: 0;
-        }
-
-        .svc article.main {
-            grid-column: 1/-1;
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            gap: 28px;
-            align-items: center;
-        }
-
-        .svc article.main img {
-            aspect-ratio: 4/3;
-            object-fit: cover;
-            box-shadow: 0 20px 50px rgba(0,0,0,.35);
-        }
-
-        .svc ul {
-            margin: 12px 0 0;
-            padding-left: 1.2em;
-            color: #e6e0d4;
-        }
-
-        .rs {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0,1fr));
-            gap: 18px;
-        }
-
-        .rs article {
-            border: 2px solid #111;
-            border-top: 4px solid var(--gold);
-            padding: 28px;
-            background: #fff;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-        }
-
-        .rs article:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 18px 40px rgba(0,0,0,.14);
-        }
-
-        .rs .no {
-            font-weight: 800;
-            color: var(--gold);
-            font-size: 13px;
-        }
-
-        .rs p {
-            margin: 0;
-            color: #4d4943;
-        }
-
-        .flow {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0,1fr));
-            gap: 12px;
-            counter-reset: s;
-        }
-
-        .flow li {
-            counter-increment: s;
-            border-top: 3px solid var(--gold);
-            padding: 18px 4px 0;
-            transition: transform 0.3s;
-        }
-
-        .flow li:hover {
-            transform: translateY(-4px);
-        }
-
-        .flow li::before {
-            content: "STEP " counter(s);
-            display: block;
-            color: var(--gold);
-            font-weight: 800;
-            font-size: 13px;
-        }
-
-        .flow b {
-            display: block;
-            font-size: 17px;
-            margin: 4px 0;
-        }
-
-        .flow span {
-            color: #cfc9bf;
-            font-size: 14px;
-        }
-
-        .note {
-            font-size: 13px;
-            color: #8a857c;
-            margin-top: 18px;
-        }
-
-        .area {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .area img {
-            aspect-ratio: 4/3;
-            object-fit: cover;
-            box-shadow: 0 20px 50px rgba(0,0,0,.35);
-        }
-
-        .area dl {
-            margin: 0;
-            display: grid;
-            grid-template-columns: 7em 1fr;
-            border-top: 1px solid #ddd;
-        }
-
-        .area dt, .area dd {
-            margin: 0;
-            padding: 12px 0;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .area dt {
-            font-weight: 700;
-        }
-
-        .faq details {
-            border-bottom: 1px solid #ddd;
-            padding: 6px 0;
-        }
-
-        .faq summary {
-            cursor: pointer;
-            font-weight: 700;
-            padding: 14px 0;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            gap: 16px;
-            min-height: 44px;
-        }
-
-        .faq summary:hover {
-            color: #8a6a10;
-        }
-
-        .faq summary::after {
-            content: "+";
-            color: var(--gold);
-            font-size: 22px;
-            line-height: 1;
-        }
-
-        .faq details[open] summary::after {
-            content: "−";
-        }
-
-        .faq p {
-            margin: 0 0 14px;
-            color: #4d4943;
-        }
-
-        .contact {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 44px;
-        }
-
-        .tel {
-            font-size: clamp(24px, 3vw, 32px);
-            font-weight: 800;
-            color: var(--gold2);
-            display: block;
-            white-space: nowrap;
-        }
-
-        .contact .info p {
-            color: var(--muted);
-        }
-
-        form {
-            display: grid;
-            gap: 14px;
-        }
-
-        label {
-            font-weight: 700;
-            font-size: 14px;
-        }
-
-        .req {
-            background: var(--gold);
-            color: #111;
-            font-size: 11px;
-            padding: 1px 6px;
-            margin-left: 6px;
-        }
-
-        input, select, textarea {
-            width: 100%;
-            font: 16px/1.5 inherit;
-            padding: 12px;
-            border: 1px solid #444;
-            background: #1a1a1a;
-            color: #fff;
-            min-height: 48px;
-        }
-
-        textarea {
-            min-height: 140px;
-        }
-
-        .formmsg {
-            color: var(--gold2);
-            font-weight: 700;
-            min-height: 1.5em;
-        }
-
-        .msg {
-            display: grid;
-            grid-template-columns: 1.3fr 1fr;
-            gap: 44px;
-            align-items: start;
-        }
-
-        .msg p {
-            color: #3e3a34;
-        }
-
-        .msg-card {
-            background: #111;
-            color: #fff;
-            border-top: 3px solid var(--gold);
-            padding: 44px 36px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 18px;
-            min-height: 360px;
-        }
-
-        .msg-card span:first-child {
-            color: var(--gold);
-            font-weight: 800;
-            font-size: 13px;
-            letter-spacing: 0.12em;
-        }
-
-        .msg-card p:nth-child(2) {
-            margin: 0;
-            color: #fff;
-            font-size: 22px;
-            font-weight: 700;
-            line-height: 1.7;
-        }
-
-        .sign {
-            text-align: right;
-            margin-top: 24px;
-        }
-
-        .sign b {
-            font-size: 20px;
-        }
-
-        .rtags span {
-            border-color: var(--gold);
-            color: var(--gold2);
-        }
-
-        .rtags {
-            margin: -10px 0 30px;
-        }
-
-        .perks {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0,1fr));
-            gap: 2px;
-            background: #2a2a2a;
-            border: 2px solid #2a2a2a;
-        }
-
-        .perks article {
-            background: #111;
-            padding: 26px;
-            transition: background 0.3s ease;
-        }
-
-        .perks article:hover {
-            background: #171513;
-        }
-
-        .perks .no {
-            color: var(--gold);
-            font-weight: 800;
-        }
-
-        .perks h3 {
-            color: #fff;
-        }
-
-        .perks p {
-            margin: 0;
-            color: #c9c3b8;
-        }
-
-        .sub {
-            color: #fff;
-            font-size: 22px;
-            margin: 52px 0 16px;
-            border-left: 4px solid var(--gold);
-            padding-left: 12px;
-        }
-
-        .day {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0,1fr));
-            gap: 10px;
-        }
-
-        .day li {
-            background: #161616;
-            padding: 16px;
-            border-top: 3px solid var(--gold);
-            color: #fff;
-            font-weight: 700;
-        }
-
-        .day b {
-            display: block;
-            color: var(--gold2);
-            font-size: 20px;
-        }
-
-        .day span {
-            display: block;
-            font-weight: 400;
-            color: #bdb7ac;
-            font-size: 14px;
-        }
-
-        .jobs {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0,1fr));
-            gap: 16px;
-        }
-
-        .jobs article {
-            background: #fff;
-            color: #1d1b18;
-            padding: 26px;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-        }
-
-        .jobs article:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 18px 40px rgba(0,0,0,.14);
-        }
-
-        .jobs h3 {
-            font-size: 22px;
-            border-bottom: 2px solid var(--gold);
-            padding-bottom: 8px;
-        }
-
-        .jobs dl {
-            margin: 0 0 20px;
-            flex: 1;
-        }
-
-        .jobs dt {
-            font-weight: 700;
-            color: #8a6a10;
-            font-size: 13px;
-            margin-top: 12px;
-        }
-
-        .jobs dd {
-            margin: 2px 0 0;
-        }
-
-        .jobs small {
-            color: #6b665d;
-        }
-
-        .jobs .btn {
-            justify-content: center;
-        }
-
-        .sel {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            counter-reset: q;
-        }
-
-        .sel li {
-            counter-increment: q;
-            background: #161616;
-            border: 1px solid #333;
-            padding: 14px 20px;
-            color: #fff;
-            font-weight: 700;
-        }
-
-        .sel li::before {
-            content: counter(q) ". ";
-            color: var(--gold2);
-        }
-
-        @media(max-width:900px) {
-            .nav { display: none; }
-            .mgrid { grid-template-columns: 1fr !important; }
-            .msg,.perks,.jobs { grid-template-columns:1fr; }
-            .day { grid-template-columns:1fr 1fr; }
-            .svc { grid-template-columns:1fr; }
-            .svc article.main { grid-template-columns:1fr; }
-            .rs { grid-template-columns:1fr; }
-            .flow { grid-template-columns:1fr 1fr; }
-            .area,.contact { grid-template-columns:1fr; }
-        }
-
-        @media(max-width:600px) {
-            .flow { grid-template-columns:1fr; }
-            .hero .wrap { min-height:560px; }
-        }
-
-        ::selection {
-            background: var(--gold);
-            color: #111;
-        }
-    </style>
-</head>
-<body>
-    <header class="site">
-        <div class="wrap hd">
-            <a href="#top" class="brand">
-                <img src="https://astrelia-llc.github.io/images/favicon-192.png" alt="Astrelia ロゴ" width="56" height="41">
-                <span>
-                    <b>合同会社Astrelia</b>
-                    <small>信頼を積み重ね、未来へつなぐ。</small>
-                </span>
-            </a>
-            <nav class="nav">
-                <a href="#services">事業内容</a>
-                <a href="#column">コラム</a>
-                <a href="#recruit">採用情報</a>
-                <a href="#faq">よくある質問</a>
-                <a href="#contact" class="btn">お問い合わせ</a>
-            </nav>
-            <button class="mbtn" aria-label="メニューを開く" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-        <div id="menu" class="menu">
-            <div class="wrap mgrid">
-                <div>
-                    <p class="mh">コンテンツ</p>
-                    <a href="#services">事業内容</a>
-                    <a href="#column">コラム・お役立ち情報</a>
-                    <a href="#reasons">選ばれる理由</a>
-                    <a href="#message">代表挨拶</a>
-                    <a href="#recruit">採用情報</a>
-                    <a href="#company">会社概要</a>
-                    <a href="#faq">よくある質問</a>
-                </div>
-                <div>
-                    <p class="mh">おすすめコラム</p>
-                    <a href="column/02.html">スマホ機種変更の準備ガイド</a>
-                    <a href="#recruit">採用コラム</a>
-                    <a href="#column">コラム一覧を見る</a>
-                </div>
-                <div>
-                    <a href="#contact" class="mlink">ご相談・お問い合わせ</a>
-                    <p class="mnote">お電話：080-2258-2450</p>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <main>
-        <section class="hero" id="top">
-            <img src="https://images.unsplash.com/photo-1556740755-069a40165b40?w=1920" alt="夜の商業施設">
-            <div class="wrap">
-                <h1>通信の現場から<br><span>信頼をつくる。</span></h1>
-                <p>商業施設での携帯電話・通信サービスの販売促進イベント運営、店舗支援、人材育成、ホームクリーニングまで。会場とお客様に合わせた誠実な対応で、成果と信頼を積み重ねます。</p>
-                <div class="cta">
-                    <a class="btn" href="#contact">ご相談・お問い合わせ →</a>
-                    <a class="btn ghost" href="#services">事業内容を見る ↓</a>
-                </div>
-                <div class="tags">
-                    <span>首都圏中心</span>
-                    <span>商業施設イベント</span>
-                    <span>店頭販売支援</span>
-                    <span>スタッフ育成</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="band gray">
-            <div class="wrap">
-                <p class="kicker">こんなお悩みはありませんか</p>
-                <h2>販売の現場に、<br>こんな課題を感じていませんか。</h2>
-                <div class="worry">
-                    <div>休日の館内に、にぎわいをつくりたい</div>
-                    <div>販売イベントを開きたいが、運営の人手が足りない</div>
-                    <div>店頭の案内や接客の質をもっと上げたい</div>
-                    <div>現場で活躍できるスタッフを育てたい</div>
-                </div>
-                <p class="answer">その課題、<b>合同会社Astrelia</b>が現場から一緒に解決します。</p>
-            </div>
-        </section>
-
-        <section class="band" id="reasons">
-            <div class="wrap">
-                <p class="kicker">選ばれる理由</p>
-                <h2>現場で培った力と、<br>誠実な対応を大切に。</h2>
-                <div class="rs">
-                    <article>
-                        <span class="no">01 / SALES</span>
-                        <h3>ニーズを捉え、成果につなげる提案力</h3>
-                        <p>料金や利用状況、ご家族の使い方まで丁寧に伺い、お客様に合った選択肢をわかりやすくご提案します。現場で培った接客力を活かし、納得感のあるご案内と販売成果につなげます。</p>
-                    </article>
-                    <article>
-                        <span class="no">02 / OPERATION</span>
-                        <h3>状況を読み、現場を動かす運営力</h3>
-                        <p>会場の特性や来場者の動きを見極め、スタッフ同士が連携して対応します。混雑や状況の変化にも柔軟に動き、取引先・施設・お客様に配慮した円滑なイベント運営を支えます。</p>
-                    </article>
-                    <article>
-                        <span class="no">03 / TRUST</span>
-                        <h3>一つひとつの仕事に責任を持つ誠実さ</h3>
-                        <p>ご案内内容や業務ルールを大切に守り、進捗や課題も丁寧に共有します。目の前の成果だけでなく、取引先と長く続く信頼関係を築くことを大切にしています。</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="band dark" id="services">
-            <div class="wrap">
-                <p class="kicker">事業内容</p>
-                <h2>通信の販売現場を支え、<br>人と暮らしのサービスへ。</h2>
-                <p class="lead">4つの事業で、販売の現場から人材の育成、ご家庭の暮らしまでお手伝いします。</p>
-                <div class="svc">
-                    <article class="main">
-                        <div>
-                            <span class="no">01 / EVENT</span>
-                            <h3>イベント運営</h3>
-                            <p>商業施設などで、携帯電話・通信サービスの販売促進イベントを運営します。お声がけから料金プランや乗り換えのご案内まで、会場の状況に合わせて対応します。</p>
-                            <ul>
-                                <li>開催条件のヒアリングとブース構成のご提案</li>
-                                <li>スタッフの配置と当日の運営</li>
-                                <li>館内ルールに沿ったお声がけ・ご案内</li>
-                            </ul>
-                        </div>
-                        <img loading="lazy" src="https://images.unsplash.com/photo-1556740755-069a40165b40?w=800" alt="商業施設に設けた販売イベントブース">
-                    </article>
-                    <article>
-                        <span class="no">02 / SALES SUPPORT</span>
-                        <h3>店舗販売支援</h3>
-                        <p>携帯電話販売店などの店頭で、商品や料金プランのご案内をサポートします。店舗ごとの運営方針に沿って、接客品質と販売成果の向上を支えます。</p>
-                    </article>
-                    <article>
-                        <span class="no">03 / TRAINING</span>
-                        <h3>人材育成</h3>
-                        <p>通信サービスの基礎知識からヒアリング、提案の組み立て方まで、現場で使えるスキルを育てます。ロールプレイや振り返りを通じて、一人ひとりの成長を支援します。</p>
-                    </article>
-                    <article style="grid-column:1/-1">
-                        <span class="no">04 / CLEANING</span>
-                        <h3>ホームクリーニング</h3>
-                        <p>ご家庭の清掃を通じて、快適な暮らしをお手伝いします。ご希望の箇所やお困りごとを伺います。サービス内容や対応エリアはお問い合わせください。</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="band dark" id="flow">
-            <div class="wrap">
-                <p class="kicker">ご依頼の流れ</p>
-                <h2>ご相談から当日の運営まで。</h2>
-                <ol class="flow">
-                    <li>
-                        <b>お問い合わせ</b>
-                        <span>フォーム・お電話・メールでご連絡ください。</span>
-                    </li>
-                    <li>
-                        <b>ヒアリング</b>
-                        <span>会場・日程・館内ルールやご要望を伺います。</span>
-                    </li>
-                    <li>
-                        <b>ご提案・お見積り</b>
-                        <span>ブース構成や人員体制、スケジュールをご提案します。</span>
-                    </li>
-                    <li>
-                        <b>準備・スタッフ配置</b>
-                        <span>備品の手配と、スタッフへの事前共有を行います。</span>
-                    </li>
-                    <li>
-                        <b>当日運営・ご報告</b>
-                        <span>会場に合わせて運営し、終了後にご報告します。</span>
-                    </li>
-                </ol>
-                <p class="note">※一般的な流れです。内容や会場によって前後する場合があります。</p>
-            </div>
-        </section>
-
-        <section class="band gray" id="message">
-            <div class="wrap msg">
-                <div>
-                    <p class="kicker">代表挨拶</p>
-                    <h2>人とのつながりを大切に、<br>信頼と価値を築く。</h2>
-                    <p>合同会社Astrelia（アストレリア）は、「信頼を積み重ね、価値を創り、未来へつなぐ。」という理念のもと、日々の業務に取り組んでおります。</p>
-                    <p>社名のAstreliaは、ラテン語で「星」を意味する「Astra」と、「信頼する」「頼れる」という意味を持つ英語の「rely」「reliable」から着想を得た造語です。お客様や企業の皆様から信頼される存在でありたい。そして、私たちと関わるすべての方が、それぞれの未来を明るく輝かせていけるように。そのような想いを社名に込めました。</p>
-                    <p>一つひとつの出会いを大切にし、誠実な仕事を通じて期待に応え続けることが、信頼と新たな価値につながると考えています。これからも仲間とともに挑戦を重ね、皆様と明るい未来を築いてまいります。</p>
-                    <p>今後とも、合同会社Astreliaをよろしくお願い申し上げます。</p>
-                    <p class="sign">合同会社Astrelia<br>代表　<b>福井 優星</b></p>
-                </div>
-                <aside class="msg-card">
-                    <span>PHILOSOPHY</span>
-                    <p>信頼を積み重ね、<br>価値を創り、<br>未来へつなぐ。</p>
-                    <span style="display:block;width:48px;height:2px;background:var(--gold)"></span>
-                    <p>Astrelia＝「Astra（星）」＋「reliable（信頼）」。<br>関わるすべての方の未来を、明るく照らす存在へ。</p>
-                </aside>
-            </div>
-        </section>
-
-        <section class="band dark" id="recruit">
-            <div class="wrap">
-                <p class="kicker">採用情報</p>
-                <h2>人と話す仕事を、<br>Astreliaで始めませんか。</h2>
-                <p class="lead">人と話すことが好きな方、接客やイベント運営に挑戦したい方を募集しています。ビジネスマナーやスマートフォンの基礎知識から、先輩がサポートします。経験を積んで、リーダーやイベント責任者を目指せます。</p>
-                <div class="tags rtags">
-                    <span>未経験歓迎</span>
-                    <span>研修・現場サポートあり</span>
-                    <span>新卒・第二新卒歓迎</span>
-                    <span>フリーター歓迎</span>
-                    <span>学歴不問</span>
-                </div>
-                <div class="perks">
-                    <article>
-                        <span class="no">01</span>
-                        <h3>知識ゼロから始められる研修</h3>
-                        <p>入社後はビジネスマナーやスマホの基礎知識から。現場デビューまで、先輩がしっかりサポートします。独り立ちできるまで丁寧にフォローします。</p>
-                    </article>
-                    <article>
-                        <span class="no">02</span>
-                        <h3>一生使える「伝える力」</h3>
-                        <p>年代もお悩みもさまざまなお客様との会話を通じて、どの業界でも通用するコミュニケーション力が身につきます。</p>
-                    </article>
-                    <article>
-                        <span class="no">03</span>
-                        <h3>頑張りがきちんと評価される</h3>
-                        <p>年次ではなく取り組みを見て評価。早い段階からリーダーやイベント責任者に挑戦するチャンスがあります。</p>
-                    </article>
-                    <article>
-                        <span class="no">04</span>
-                        <h3>自由な働き方が選べる</h3>
-                        <p>正社員・アルバイト・業務委託から、自分のライフスタイルに合わせた働き方を選択可能です。</p>
-                    </article>
-                </div>
-                <h3 class="sub">求める人材像</h3>
-                <ul class="sel">
-                    <li>人と話すことが好きな方</li>
-                    <li>笑顔で明るく対応できる方</li>
-                    <li>向上心を持って学び続けられる方</li>
-                    <li>チームで協力して働ける方</li>
-                    <li>未経験から新しいことに挑戦したい方</li>
-                </ul>
-                <h3 class="sub">イベントスタッフの1日（例）</h3>
-                <ol class="day">
-                    <li>
-                        <b>9:30</b>
-                        出社・朝礼
-                        <span>当日の目標を共有</span>
-                    </li>
-                    <li>
-                        <b>10:00</b>
-                        ブース準備
-                        <span>会場の設営</span>
-                    </li>
-                    <li>
-                        <b>11:00</b>
-                        接客・ご案内
-                        <span>お客様のご相談に対応</span>
-                    </li>
-                    <li>
-                        <b>15:00</b>
-                        休憩・情報共有
-                        <span>チームで作戦会議</span>
-                    </li>
-                    <li>
-                        <b>18:30</b>
-                        振り返り・退勤
-                        <span>日報で成果を確認</span>
-                    </li>
-                </ol>
-                <p class="note">※会場や働き方によって変わります。</p>
-                <h3 class="sub">募集要項</h3>
-                <div class="jobs">
-                    <article>
-                        <h3>正社員</h3>
-                        <dl>
-                            <dt>仕事内容</dt>
-                            <dd>携帯販売・イベント運営・店舗支援・新人育成など</dd>
-                            <dt>給与</dt>
-                            <dd>月給250,000円〜550,000円<br><small>経験・能力・実績を考慮。固定残業代10時間分を含み、超過分は別途支給。</small></dd>
-                            <dt>勤務地</dt>
-                            <dd>埼玉・東京・千葉・神奈川を中心とした首都圏</dd>
-                            <dt>勤務時間・休日</dt>
-                            <dd>10:00〜19:00（休憩60分）／シフト制<br><small>休日はシフトにより決定。配属先により異なる場合があります。</small></dd>
-                            <dt>待遇</dt>
-                            <dd>社会保険完備・交通費全額支給・昇給年1回・賞与年2回・有給休暇・研修制度・役職手当・社割あり</dd>
-                        </dl>
-                        <a class="btn" href="#contact">正社員に応募する →</a>
-                    </article>
-                    <article>
-                        <h3>アルバイト</h3>
-                        <dl>
-                            <dt>仕事内容</dt>
-                            <dd>イベントスタッフ・販売サポート・受付案内など</dd>
-                            <dt>給与</dt>
-                            <dd>時給1,600円〜2,200円<br><small>経験・能力を考慮して決定。</small></dd>
-                            <dt>勤務地</dt>
-                            <dd>埼玉・東京・千葉・神奈川を中心とした首都圏</dd>
-                            <dt>勤務</dt>
-                            <dd>シフト制。土日祝中心のイベント勤務、週1日〜OK</dd>
-                            <dt>待遇</dt>
-                            <dd>交通費全額支給・昇給あり・有給休暇・研修制度・友達同士の応募OK<br><small>社会保険は加入条件を満たす場合。</small></dd>
-                        </dl>
-                        <a class="btn" href="#contact">アルバイトに応募する →</a>
-                    </article>
-                    <article>
-                        <h3>業務委託</h3>
-                        <dl>
-                            <dt>仕事内容</dt>
-                            <dd>携帯販売促進イベントの運営・販売業務・リーダー業務など</dd>
-                            <dt>報酬</dt>
-                            <dd>日当15,000円〜 + 成果報酬<br><small>経験・実績を考慮して決定。月収30万円以上可。</small></dd>
-                            <dt>勤務地</dt>
-                            <dd>埼玉・東京・千葉・神奈川を中心とした首都圏</dd>
-                            <dt>稼働日・時間</dt>
-                            <dd>案件ごとに相談。土日祝中心のイベント稼働、完全フリーランス</dd>
-                            <dt>サポート</dt>
-                            <dd>研修制度・現場サポートあり・請求書発行サポートあり</dd>
-                        </dl>
-                        <a class="btn" href="#contact">業務委託に応募する →</a>
-                    </article>
-                </div>
-                <p class="note">※掲載条件の詳細は、応募前にお問い合わせください。</p>
-                <h3 class="sub">よくある採用Q&A</h3>
-                <div class="faq">
-                    <details>
-                        <summary>未経験でも本当に大丈夫ですか？</summary>
-                        <p>はい、完全未経験の方でも大歓迎です。入社後の研修や現場でのサポート体制が整っていますので、安心してご応募ください。</p>
-                    </details>
-                    <details>
-                        <summary>学歴や経験は問いますか？</summary>
-                        <p>学歴・職歴は一切問いません。やる気と人柄を重視して採用を行っています。</p>
-                    </details>
-                    <details>
-                        <summary>副業・Wワークでも働けますか？</summary>
-                        <p>アルバイト・業務委託の場合は、Wワーク・副業での勤務も可能です。勤務日数や時間はお気軽にご相談ください。</p>
-                    </details>
-                    <details>
-                        <summary>入社後のキャリアパスは？</summary>
-                        <p>入社後スタッフとして経験を積んだ後、リーダー・イベント責任者・マネージャーなど、能力に応じてキャリアアップが可能です。</p>
-                    </details>
-                </div>
-                <h3 class="sub">選考の流れ</h3>
-                <ol class="sel">
-                    <li>お問い合わせ・応募</li>
-                    <li>会社説明（カジュアル面談・オンライン可）</li>
-                    <li>面接（1回のみ）</li>
-                    <li>内定・入社</li>
-                </ol>
-                <p class="lead" style="margin-top:18px">まずは話を聞くだけでもOK。担当者から、折り返しご連絡します。お気軽にお問い合わせください。</p>
-            </div>
-        </section>
-
-        <section class="band" id="company">
-            <div class="wrap area">
-                <img loading="lazy" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800" alt="夕暮れの都心のオフィス街">
-                <div>
-                    <p class="kicker">会社概要</p>
-                    <h2>信頼を大切に、<br>関わる皆様とともに歩みます。</h2>
-                    <dl>
-                        <dt>会社名</dt>
-                        <dd>合同会社Astrelia（アストレリア）</dd>
-                        <dt>所在地</dt>
-                        <dd>〒106-0032<br>東京都港区六本木3丁目16番12号 六本木KSビル5F</dd>
-                        <dt>URL</dt>
-                        <dd>https://astrelia-llc.github.io/</dd>
-                        <dt>設立</dt>
-                        <dd>2026年1月7日</dd>
-                        <dt>代表者</dt>
-                        <dd>福井 優星</dd>
-                        <dt>事業内容</dt>
-                        <dd>イベント運営事業・店舗販売支援事業・人材育成事業・ホームクリーニング事業</dd>
-                        <dt>企業理念</dt>
-                        <dd>信頼を積み重ね、価値を創り、未来へつなぐ。</dd>
-                        <dt>対応エリア</dt>
-                        <dd>埼玉・東京・千葉・神奈川を中心とした首都圏</dd>
-                    </dl>
-                </div>
-            </div>
-        </section>
-
-        <section class="band" id="column">
-            <div class="wrap">
-                <p class="kicker">コラム・お役立ち情報</p>
-                <h2>現場のリアルな情報を発信中</h2>
-                <p class="lead">イベント運営のノウハウ、スタッフインタビュー、通信サービスのお得な情報など、日々の現場から生まれたリアルな情報を発信しています。</p>
-                <div class="cols">
-                    <a href="column/02.html">
-                        <img src="https://astrelia-llc.github.io/images/788c6a5765.jpg" alt="スマホの乗り換え・機種変更の相談に行く前に">
-                        <div>
-                            <small>2026.12.18</small>
-                            <b>スマホの乗り換え・機種変更の相談に行く前に、準備しておくと安心なこと</b>
-                        </div>
-                    </a>
-                    <a href="#">
-                        <img src="https://images.unsplash.com/photo-1556740755-069a40165b40?w=600" alt="イベント運営の様子">
-                        <div>
-                            <small>2026.01.15</small>
-                            <b>商業施設での販売イベントを成功させる3つのコツ</b>
-                        </div>
-                    </a>
-                    <a href="#">
-                        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600" alt="スタッフインタビュー">
-                        <div>
-                            <small>2026.01.10</small>
-                            <b>未経験から入社したスタッフにインタビュー！入社後のリアルな話</b>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section class="band gray" id="faq">
-            <div class="wrap" style="max-width:860px">
-                <p class="kicker">よくある質問</p>
-                <h2>よくあるご質問</h2>
-                <div class="faq">
-                    <details>
-                        <summary>どの地域で対応していますか？</summary>
-                        <p>埼玉・東京・千葉・神奈川を中心とした首都圏で活動しています。それ以外の地域は、内容によってご相談ください。</p>
-                    </details>
-                    <details>
-                        <summary>開催時期や会場が決まっていなくても相談できますか？</summary>
-                        <p>はい。検討段階からご相談いただけます。会場の条件や開催時期を一緒に整理するところからお手伝いします。</p>
-                    </details>
-                    <details>
-                        <summary>費用はどのくらいかかりますか？</summary>
-                        <p>会場・期間・人員体制によって変わるため、ヒアリングのうえでお見積りをお出しします。</p>
-                    </details>
-                    <details>
-                        <summary>ホームクリーニングだけの依頼もできますか？</summary>
-                        <p>はい。ご希望の箇所やお困りごとを伺います。サービス内容や対応エリアはお問い合わせください。</p>
-                    </details>
-                    <details>
-                        <summary>スタッフとして働きたいのですが？</summary>
-                        <p>正社員・アルバイト・業務委託で募集しています。未経験の方も歓迎です。お問い合わせフォームで「採用について」を選んでご連絡ください。</p>
-                    </details>
-                </div>
-            </div>
-        </section>
-
-        <section class="band dark" id="contact">
-            <div class="wrap contact">
-                <div class="info">
-                    <p class="kicker">お問い合わせ</p>
-                    <h2>まずはお気軽に<br>ご相談ください。</h2>
-                    <p>取引やイベント開催のご相談、採用応募など、お気軽にご連絡ください。担当者より折り返しご連絡します。</p>
-                    <span>お電話</span>
-                    <span class="tel">080-2258-2450</span>
-                    <p>メール：y-fukui@astrelia.jp</p>
-                </div>
-                <form id="cf" novalidate>
-                    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
-                    <div>
-                        <label for="n">お名前<span class="req">必須</span></label>
-                        <input id="n" name="お名前" required autocomplete="name">
-                    </div>
-                    <div>
-                        <label for="e">メールアドレス<span class="req">必須</span></label>
-                        <input id="e" name="email" type="email" required autocomplete="email">
-                    </div>
-                    <div>
-                        <label for="c">会社名・施設名</label>
-                        <input id="c" name="会社名・施設名" autocomplete="organization">
-                    </div>
-                    <div>
-                        <label for="t">お問い合わせ内容<span class="req">必須</span></label>
-                        <select id="t" name="お問い合わせ種別" required>
-                            <option value="">選んでください</option>
-                            <option>事業内容・販売促進イベントについて</option>
-                            <option>商業施設・店舗のご担当者さま（開催のご相談）</option>
-                            <option>採用について（正社員）</option>
-                            <option>採用について（アルバイト）</option>
-                            <option>採用について（業務委託）</option>
-                            <option>スマホ・携帯の相談について</option>
-                            <option>その他</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="m">詳しい内容<span class="req">必須</span></label>
-                        <textarea id="m" name="詳しい内容" required></textarea>
-                    </div>
-                    <button class="btn" type="submit">内容を確認して送信する →</button>
-                    <p class="formmsg" id="fm" role="status"></p>
-                </form>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="wrap">
-            <div class="brand">
-                <img src="https://astrelia-llc.github.io/images/favicon-192.png" alt="Astrelia ロゴ" width="56" height="41">
-                <span>
-                    <b>合同会社Astrelia</b>
-                    <small>信頼を積み重ね、未来へつなぐ。</small>
-                </span>
-            </div>
-            〒106-0032 東京都港区六本木3丁目16番12号 六本木KSビル5F<br>
-            URL：https://astrelia-llc.github.io/<br>
-            © 2026 合同会社Astrelia
-        </div>
-    </footer>
-
-    <script>
-        // モバイルメニュー制御
-        const b = document.querySelector('.mbtn');
-        const n = document.getElementById('menu');
-
-        const setMenu = o => {
-            n.classList.toggle('open', o);
-            b.setAttribute('aria-expanded', o);
-            b.setAttribute('aria-label', o ? 'メニューを閉じる' : 'メニューを開く');
-        };
-
-        b.addEventListener('click', () => setMenu(!n.classList.contains('open')));
-        n.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-        document.addEventListener('keydown', e => { if(e.key === 'Escape') setMenu(false); });
-        document.addEventListener('click', e => { if(!n.contains(e.target) && !b.contains(e.target)) setMenu(false); });
-
-        // スクロール時ヘッダースタイル変更
-        const hd = document.querySelector('header.site');
-        const f = () => { hd.classList.toggle('scrolled', window.scrollY > 10); };
-        window.addEventListener('scroll', f, {passive:true});
-        f();
-
-        // フォーム送信処理
-        const cf = document.getElementById('cf');
-        const fm = document.getElementById('fm');
-
-        cf.addEventListener('submit', e => {
-            e.preventDefault();
-            if(!cf.checkValidity()) {
-                fm.textContent = '必須項目を入力してください。';
-                return;
-            }
-            const btn = cf.querySelector('button[type=submit]');
-            if(!confirm('この内容で送信します。よろしいですか？')) return;
-            btn.disabled = true;
-            fm.textContent = '送信しています…';
-
-            fm.textContent = '送信が完了しました。担当者より折り返しご連絡いたします。';
-            cf.reset();
-            btn.disabled = false;
-        });
-    </script>
-</body>
-</html>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>アストレリア（合同会社Astrelia）公式サイト｜携帯販売促進イベント運営・店舗販売支援</title>
+<link rel="canonical" href="https://astrelia-llc.github.io/">
+<link rel="alternate" hreflang="ja" href="https://astrelia-llc.github.io/">
+<link rel="alternate" hreflang="x-default" href="https://astrelia-llc.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="合同会社Astrelia">
+<meta property="og:title" content="アストレリア（合同会社Astrelia）公式サイト｜携帯販売促進イベント運営・店舗販売支援">
+<meta property="og:description" content="合同会社Astrelia（アストレリア）は、商業施設での携帯電話・通信サービスの販売促進イベント運営、店舗販売支援、人材育成、ホームクリーニングを行う会社です。埼玉・東京・千葉・神奈川を中心に対応。イベント開催のご相談、採用応募もお気軽にどうぞ。">
+<meta property="og:url" content="https://astrelia-llc.github.io/">
+<meta property="og:image" content="https://astrelia-llc.github.io/images/og.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="アストレリア（合同会社Astrelia）｜携帯販売促進イベント運営・店舗販売支援">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="アストレリア（合同会社Astrelia）公式サイト｜携帯販売促進イベント運営・店舗販売支援">
+<meta name="twitter:description" content="合同会社Astrelia（アストレリア）は、商業施設での携帯電話・通信サービスの販売促進イベント運営、店舗販売支援、人材育成、ホームクリーニングを行う会社です。埼玉・東京・千葉・神奈川を中心に対応。イベント開催のご相談、採用応募もお気軽にどうぞ。">
+<meta name="twitter:image" content="https://astrelia-llc.github.io/images/og.jpg">
+<meta name="twitter:image:alt" content="アストレリア（合同会社Astrelia）｜携帯販売促進イベント運営・店舗販売支援">
+<meta name="author" content="合同会社Astrelia">
+<link rel="preload" as="image" href="images/54b748ec0e.webp" fetchpriority="high">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#111111">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://astrelia-llc.github.io/#org", "name": "合同会社Astrelia", "alternateName": ["アストレリア", "合同会社アストレリア", "Astrelia", "合同会社アストレリア（Astrelia）"], "url": "https://astrelia-llc.github.io/", "logo": "https://astrelia-llc.github.io/apple-touch-icon.png", "telephone": "+81-80-2258-2450", "foundingDate": "2026-01-07", "founder": {"@type": "Person", "name": "福井 優星"}, "address": {"@type": "PostalAddress", "postalCode": "106-0032", "addressRegion": "東京都", "addressLocality": "港区", "streetAddress": "六本木3丁目16番12号 六本木KSビル5F", "addressCountry": "JP"}, "areaServed": ["埼玉県", "東京都", "千葉県", "神奈川県"], "description": "商業施設での携帯電話・通信サービスの販売促進イベント運営、店舗販売支援、人材育成、ホームクリーニングを行う会社です。", "image": "https://astrelia-llc.github.io/images/og.jpg", "contactPoint": {"@type": "ContactPoint", "telephone": "+81-80-2258-2450", "contactType": "customer service", "areaServed": "JP", "availableLanguage": "ja"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "事業内容", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "イベント運営", "description": "商業施設などでの携帯電話・通信サービスの販売促進イベントの運営", "areaServed": ["埼玉県", "東京都", "千葉県", "神奈川県"], "provider": {"@id": "https://astrelia-llc.github.io/#org"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "店舗販売支援", "description": "携帯電話販売店などの店頭での接客・販売サポート", "areaServed": ["埼玉県", "東京都", "千葉県", "神奈川県"], "provider": {"@id": "https://astrelia-llc.github.io/#org"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "人材育成", "description": "通信サービスの基礎知識からヒアリング・提案までの研修と振り返り", "areaServed": ["埼玉県", "東京都", "千葉県", "神奈川県"], "provider": {"@id": "https://astrelia-llc.github.io/#org"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ホームクリーニング", "description": "ご家庭の清掃サービス", "areaServed": ["埼玉県", "東京都", "千葉県", "神奈川県"], "provider": {"@id": "https://astrelia-llc.github.io/#org"}}}]}, "legalName": "合同会社Astrelia", "slogan": "信頼を積み重ね、価値を創り、未来へつなぐ。", "knowsAbout": ["携帯電話販売促進", "イベント運営", "店舗販売支援", "人材育成", "ホームクリーニング"]}, {"@type": "WebSite", "@id": "https://astrelia-llc.github.io/#website", "url": "https://astrelia-llc.github.io/", "name": "合同会社Astrelia", "inLanguage": "ja", "publisher": {"@id": "https://astrelia-llc.github.io/#org"}, "alternateName": ["アストレリア", "アストレリア公式サイト", "合同会社Astrelia"], "description": "合同会社Astrelia（アストレリア）の公式サイト。携帯販売促進イベント運営・店舗販売支援・人材育成・ホームクリーニング。"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どの地域で対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "埼玉・東京・千葉・神奈川を中心とした首都圏で活動しています。それ以外の地域は、内容によってご相談ください。"}}, {"@type": "Question", "name": "開催時期や会場が決まっていなくても相談できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。検討段階からご相談いただけます。会場の条件や開催時期を一緒に整理するところからお手伝いします。"}}, {"@type": "Question", "name": "費用はどのくらいかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "会場・期間・人員体制によって変わるため、ヒアリングのうえでお見積りをお出しします。"}}, {"@type": "Question", "name": "ホームクリーニングだけの依頼もできますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。ご希望の箇所やお困りごとを伺います。サービス内容や対応エリアはお問い合わせください。"}}, {"@type": "Question", "name": "スタッフとして働きたいのですが？", "acceptedAnswer": {"@type": "Answer", "text": "正社員・アルバイト・業務委託で募集しています。未経験の方も歓迎です。お問い合わせフォームで「採用について」を選んでご連絡ください。"}}]}, {"@type": "WebPage", "@id": "https://astrelia-llc.github.io/#webpage", "url": "https://astrelia-llc.github.io/", "name": "アストレリア（合同会社Astrelia）公式サイト｜携帯販売促進イベント運営・店舗販売支援", "description": "合同会社Astrelia（アストレリア）は、商業施設での携帯電話・通信サービスの販売促進イベント運営、店舗販売支援、人材育成、ホームクリーニングを行う会社です。埼玉・東京・千葉・神奈川を中心に対応。イベント開催のご相談、採用応募もお気軽にどうぞ。", "inLanguage": "ja", "isPartOf": {"@id": "https://astrelia-llc.github.io/#website"}, "about": {"@id": "https://astrelia-llc.github.io/#org"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://astrelia-llc.github.io/images/og.jpg", "width": 1200, "height": 630}}]}</script><meta name="claude:search" content="合同会社Astreliaの1ページのランディングページ。商業施設での携帯電話・通信サービスの販売促進イベント運営、店舗販売支援、人材育成、ホームクリーニングを紹介し、相談の流れ、よくある質問、お問い合わせを載せています。黒と金を基調にした企業LPです。"><meta name="description" content="合同会社Astrelia（アストレリア）は、商業施設での携帯電話・通信サービスの販売促進イベント運営、店舗販売支援、人材育成、ホームクリーニングを行う会社です。埼玉・東京・千葉・神奈川を中心に対応。イベント開催のご相談、採用応募もお気軽にどうぞ。">
+
+<link rel="preload" href="fonts/notosansjp-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/notosansjp-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Noto Sans JP";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/notosansjp-400.woff2) format("woff2")}@font-face{font-family:"Noto Sans JP";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/notosansjp-700.woff2) format("woff2")}@font-face{font-family:"Noto Sans JP";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/notosansjp-800.woff2) format("woff2")}</style>
+<style>
+/* VOICE: 誠実で落ち着いた企業LP / IDEA: 夜の商業施設で光る販売ブース / PICTURE: 現場写真を全面に / COLOUR: 黒・白・金 / TYPE: Noto Sans JP */
+:root{--bg:#0d0d0d;--ink:#f4f1ea;--paper:#ffffff;--pink:#1a1a1a;--gold:#d9a521;--gold2:#f0c14b;--muted:#a9a49a;--line:#2a2a2a;--dark:#141414}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:#1d1b18;font:16px/1.85 "Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+a{color:inherit}img{max-width:100%;display:block;height:auto}
+.wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
+.band{padding:clamp(56px,8vw,104px) 0}.band.dark{background:var(--bg);color:var(--ink)}.band.gray{background:#f4f3f0}
+.kicker{color:var(--gold);font-weight:700;font-size:14px;margin:0 0 10px}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.3;margin:0 0 18px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;line-height:1.5;margin:0 0 8px}
+.lead{max-width:46em;color:#55514a;margin:0 0 36px}.dark .lead{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;font-weight:700;text-decoration:none;border:2px solid var(--gold);background:var(--gold);color:#111}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.95);border-bottom:1px solid #222;color:#fff}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}.brand img{width:56px;height:41px}.brand b{font-size:18px;display:block;line-height:1.2}.brand small{font-size:11px;color:#aaa}
+.nav{display:flex;gap:22px;align-items:center;font-size:14px;font-weight:700}.nav a{text-decoration:none}.nav a:hover{color:var(--gold2)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+.hr{display:flex;align-items:center;gap:22px}
+.mbtn{display:grid;place-content:center;gap:6px;width:48px;height:48px;border:1px solid #555;background:none;cursor:pointer;padding:0}.mbtn span{display:block;width:22px;height:2px;background:#fff;transition:transform .2s,opacity .2s}
+.mbtn[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}.mbtn[aria-expanded=true] span:nth-child(2){opacity:0}.mbtn[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.menu{display:none;position:absolute;left:0;right:0;top:72px;background:#0b0b0b;border-bottom:1px solid #222;max-height:calc(100vh - 72px);overflow-y:auto}.menu.open{display:block}
+.mgrid{display:grid;grid-template-columns:1fr;gap:32px;padding:28px 0 36px}.mgrid a{display:block;padding:11px 0;border-bottom:1px solid #222;text-decoration:none;font-size:14px;font-weight:700;color:#eee;line-height:1.5}.mgrid a:hover{color:var(--gold2)}
+.mh{color:var(--gold);font-weight:800;font-size:13px;margin:0 0 6px}.mgrid a.mlink{border:1px solid var(--gold);color:var(--gold2);padding:14px 16px;margin-top:8px}.mnote{color:#9a958c;font-size:13px;margin:10px 0 0}
+@media(max-width:900px){.nav{display:none}.mgrid{grid-template-columns:1fr;gap:20px;padding:12px 0 28px}}
+footer{background:#0a0a0a;color:#9a958c;padding:40px 0;font-size:13px}footer .brand{margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.hero{position:relative;background:var(--bg);color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.92) 0,rgba(10,10,10,.55) 55%,rgba(10,10,10,.2))}
+.hero .wrap{position:relative;z-index:1;min-height:min(640px,86vh);display:flex;flex-direction:column;justify-content:center;padding:72px 0}
+.hero h1{font-size:clamp(36px,5.8vw,70px);line-height:1.18;margin:0 0 20px;font-weight:800;max-width:12em;text-wrap:balance}.hero h1 span{color:var(--gold2)}
+.hero p{max-width:34em;color:#e2ddd3;font-size:17px;margin:0 0 30px}.cta{display:flex;flex-wrap:wrap;gap:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}.tags span{border:1px solid #555;padding:4px 12px;font-size:13px;color:#ddd}
+.worry{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.worry div{background:#fff;border:1px solid #e3e0da;padding:22px;font-weight:700;display:flex;gap:12px;align-items:flex-start}.worry div::before{content:"✓";color:var(--gold);font-size:20px;line-height:1.4}
+.answer{margin-top:30px;background:var(--bg);color:#fff;padding:24px 28px;font-weight:700;font-size:18px}.answer b{color:var(--gold2)}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#2a2a2a;border:2px solid #2a2a2a}
+.svc article{background:#111;padding:32px}.svc .no{color:var(--gold);font-weight:800;font-size:13px}.svc h3{color:#fff;font-size:22px}.svc p{color:#c9c3b8;margin:0}
+.svc article.main{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}.svc article.main img{width:100%;height:auto;object-fit:contain}
+.svc ul{margin:12px 0 0;padding-left:1.2em;color:#e6e0d4}
+.rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rs article{border:2px solid #111;padding:28px;background:#fff}.rs .no{font-weight:800;color:var(--gold);font-size:13px}.rs p{margin:0;color:#4d4943}
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.flow li{counter-increment:s;border-top:3px solid var(--gold);padding:18px 4px 0}.flow li::before{content:"STEP " counter(s);display:block;color:var(--gold);font-weight:800;font-size:13px}.flow b{display:block;font-size:17px;margin:4px 0}.flow span{color:#cfc9bf;font-size:14px}
+.note{font-size:13px;color:#8a857c;margin-top:18px}
+.area{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.area img{width:100%;height:auto;object-fit:contain}
+.area dl{margin:0;display:grid;grid-template-columns:7em 1fr;border-top:1px solid #ddd}.area dt,.area dd{margin:0;padding:12px 0;border-bottom:1px solid #ddd}.area dt{font-weight:700}
+.faq details{border-bottom:1px solid #ddd;padding:6px 0}.faq summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px}.faq summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1}.faq details[open] summary::after{content:"−"}.faq p{margin:0 0 14px;color:#4d4943}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.cols a{display:block;text-decoration:none;background:#fff;border:1px solid #e3e0da}.cols img{aspect-ratio:16/9;object-fit:cover;width:100%}.cols div{padding:16px 18px}.cols small{color:var(--gold);font-weight:700}.cols b{display:block;line-height:1.55;margin-top:4px}
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:44px}.tel{font-size:clamp(24px,3vw,32px);font-weight:800;color:var(--gold2);display:block;white-space:nowrap}
+.contact .info p{color:var(--muted)}
+form{display:grid;gap:14px}label{font-weight:700;font-size:14px}.req{background:var(--gold);color:#111;font-size:11px;padding:1px 6px;margin-left:6px}
+input,select,textarea{width:100%;font:16px/1.5 inherit;padding:12px;border:1px solid #444;background:#1a1a1a;color:#fff;min-height:48px}textarea{min-height:140px}
+.formmsg{color:var(--gold2);font-weight:700;min-height:1.5em}
+.msg{display:grid;grid-template-columns:1fr;gap:44px;align-items:start;max-width:860px}.msg p{color:#3e3a34}.msg img{aspect-ratio:4/5;object-fit:cover}.sign{text-align:right;margin-top:24px}.sign b{font-size:20px}
+.rtags span{border-color:var(--gold);color:var(--gold2)}.rtags{margin:-10px 0 30px}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#2a2a2a;border:2px solid #2a2a2a}.perks article{background:#111;padding:26px}.perks .no{color:var(--gold);font-weight:800}.perks h3{color:#fff}.perks p{margin:0;color:#c9c3b8}
+.sub{color:#fff;font-size:22px;margin:52px 0 16px;border-left:4px solid var(--gold);padding-left:12px}
+.day{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.day li{background:#161616;padding:16px;border-top:3px solid var(--gold);color:#fff;font-weight:700}.day b{display:block;color:var(--gold2);font-size:20px}.day span{display:block;font-weight:400;color:#bdb7ac;font-size:14px}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.jobs article{background:#fff;color:#1d1b18;padding:26px;display:flex;flex-direction:column}.jobs h3{font-size:22px;border-bottom:2px solid var(--gold);padding-bottom:8px}
+.jobs dl{margin:0 0 20px;flex:1}.jobs dt{font-weight:700;color:#8a6a10;font-size:13px;margin-top:12px}.jobs dd{margin:2px 0 0}.jobs small{color:#6b665d}.jobs .btn{justify-content:center}
+.rcols a{background:#161616;border-color:#333}.rcols b{color:#fff}
+.sel{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px;counter-reset:q}.sel li{counter-increment:q;background:#161616;border:1px solid #333;padding:14px 20px;color:#fff;font-weight:700}.sel li::before{content:counter(q) ". ";color:var(--gold2)}
+@media(max-width:900px){.msg,.perks,.jobs{grid-template-columns:1fr}.day{grid-template-columns:1fr 1fr}.msg img{aspect-ratio:16/10}}
+@media(max-width:900px){.svc{grid-template-columns:1fr}.svc article.main{grid-template-columns:1fr}.rs{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.area,.contact{grid-template-columns:1fr}}
+@media(max-width:600px){.flow{grid-template-columns:1fr}.hero .wrap{min-height:560px}}
+</style><style id="polish">
+::selection{background:var(--gold);color:#111}
+/* buttons */
+.btn{position:relative;overflow:hidden;background:linear-gradient(135deg,#f0c14b 0%,#d9a521 55%,#b8860b 100%);border-color:transparent;transition:transform .25s ease,box-shadow .25s ease}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(217,165,33,.35)}.btn:hover::after{left:120%}
+.btn.ghost{background:transparent;border-color:#fff}.btn.ghost:hover{background:#fff;color:#111;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+/* header */
+header.site{border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(217,165,33,.55),transparent) 1;transition:background .3s,box-shadow .3s}
+header.site.scrolled{background:rgba(8,8,8,.98);box-shadow:0 6px 24px rgba(0,0,0,.45)}
+/* kicker accent line */
+.kicker{display:flex;align-items:center;gap:10px;letter-spacing:.06em}.kicker::before{content:"";width:28px;height:2px;background:linear-gradient(90deg,var(--gold2),var(--gold));flex:none}
+/* hero */
+.hero>img{animation:kb 22s ease-out both}@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero .wrap>*:not(h1){animation:up .9s cubic-bezier(.2,.7,.2,1) both}.hero .wrap>*:nth-child(2){animation-delay:.12s}.hero .wrap>*:nth-child(3){animation-delay:.24s}.hero .wrap>*:nth-child(4){animation-delay:.36s}.hero .wrap>*:nth-child(5){animation-delay:.48s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero h1 span{background:linear-gradient(90deg,#f7d77a,#d9a521,#f7d77a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}@keyframes shine{to{background-position:-200% 0}}
+.tags span{border-color:rgba(217,165,33,.55);background:rgba(0,0,0,.25);backdrop-filter:blur(2px)}
+/* dark section glow */
+.band.dark{position:relative;background:radial-gradient(900px 420px at 85% 0%,rgba(217,165,33,.10),transparent 60%),radial-gradient(700px 380px at 0% 100%,rgba(217,165,33,.06),transparent 60%),var(--bg)}
+/* cards */
+.rs article,.worry div,.jobs article,.cols a{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.rs article{border-top:4px solid var(--gold)}
+.rs article:hover,.worry div:hover,.jobs article:hover,.cols a:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.14)}
+.cols a{overflow:hidden}.cols img{transition:transform .6s ease}.cols a:hover img{transform:scale(1.06)}.cols a:hover b{color:#8a6a10}.rcols a:hover b{color:var(--gold2)}
+.svc article,.perks article{transition:background .3s ease}.svc article:hover,.perks article:hover{background:#171513}
+.svc article.main img,.area img{box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.answer{border-left:4px solid var(--gold);background:linear-gradient(90deg,#141414,#0d0d0d)}
+.flow li{transition:transform .3s}.flow li:hover{transform:translateY(-4px)}
+.faq summary:hover{color:#8a6a10}
+footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(217,165,33,.5),transparent) 1}
+/* scroll reveal (only when JS runs) */
+.js .rv{opacity:1;transform:translateY(14px);transition:transform .6s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.hero>img,.hero .wrap>*,.hero h1 span{animation:none}}
+/* 採用情報だけの画面 */
+.rback{display:none}
+.recruit-view main>*:not(#recruit){display:none}
+.recruit-view .rback{display:inline-flex;margin-bottom:32px}
+/* メニュー：右上に小さく開く */
+.menu{left:auto;right:max(20px,calc((100% - 1200px)/2 + 20px));top:calc(100% + 6px);width:min(300px,calc(100% - 40px));max-height:calc(100vh - 90px);background:#151515;border:1px solid #444;border-top:2px solid var(--gold);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.menu .mgrid{width:auto;max-width:none;margin:0;padding:14px 20px 10px}
+.menu .mh{font-size:14px;padding:0 10px}
+.menu .mgrid{padding:14px 12px 10px}
+.menu .mgrid a{display:flex;justify-content:space-between;align-items:center;padding:11px 10px;font-size:16px;color:#fff;border-bottom:1px solid #333}
+.menu .mgrid a::after{content:"›";color:var(--gold2);font-size:20px;line-height:1}
+.menu .mgrid a:hover,.menu .mgrid a:focus-visible{background:#2a2310;color:var(--gold2)}
+.menu .mgrid a:last-child{border-bottom:0}
+@media(max-height:620px){.menu .mh{display:none}.menu .mgrid{padding:6px 12px}.menu .mgrid a{padding:8px 10px}}
+.formnote{font-size:13px;color:var(--muted);line-height:1.75;margin:14px 0 0}
+a.tel{text-decoration:none}
+</style>
+</head><body><header class="site"><div class="wrap hd"><a class="brand" href="#top"><img src="images/06b744909d.webp" alt="Astrelia ロゴ" width="56" height="41"><span><b>合同会社Astrelia</b><small>信頼を積み重ね、未来へつなぐ。</small></span></a>
+<div class="hr"><nav class="nav"><a href="#reasons">選ばれる理由</a><a href="#services">事業内容</a><a href="#message">代表挨拶</a><a href="#recruit">採用情報</a><a href="#company">会社概要</a><a class="btn" href="#contact">お問い合わせ</a></nav>
+<button class="mbtn" aria-expanded="false" aria-controls="menu" aria-label="メニューを開く"><span></span><span></span><span></span></button></div></div>
+<div class="menu" id="menu"><div class="wrap mgrid"><div><p class="mh">メニュー</p><a href="#reasons">選ばれる理由</a><a href="#services">事業内容</a><a href="#message">代表挨拶</a><a href="#recruit-page">採用情報</a><a href="#company">会社概要</a><a href="#flow">ご依頼の流れ</a><a href="#faq">よくある質問</a><a href="#contact">お問い合わせ</a></div>
+<div><p class="mh">おすすめコラム</p><a href="column/02.html">スマホ機種変更の準備ガイド</a><a href="#recruit">採用コラム</a><a href="column/index.html">コラム一覧を見る</a></div>
+</div></div></header>
+<main id="top">
+<section class="hero"><img fetchpriority="high" width="696" height="383" src="images/54b748ec0e.webp" alt="商業施設のブースでお客様にスマートフォンを案内するスタッフ"><div class="wrap">
+<p class="kicker">合同会社Astrelia｜携帯販売促進イベント運営・店舗販売支援</p>
+<h1>通信の販売現場を、<span>信頼</span>でつなぐ。</h1>
+<p>商業施設での携帯電話・通信サービスの販売促進イベントから、店頭の販売支援、現場で活躍するスタッフの育成まで。会場とお客様に合わせた誠実な対応で、成果と信頼を積み重ねます。</p>
+<div class="cta"><a class="btn" href="#contact">ご相談・お問い合わせ →</a><a class="btn ghost" href="#services">事業内容を見る ↓</a></div>
+<div class="tags"><span>首都圏中心</span><span>商業施設イベント</span><span>店頭販売支援</span><span>スタッフ育成</span></div></div></section>
+
+<section class="band gray"><div class="wrap"><p class="kicker">こんなお悩みはありませんか</p><h2>販売の現場に、<br>こんな課題を感じていませんか。</h2>
+<div class="worry"><div>休日の館内に、にぎわいをつくりたい</div><div>販売イベントを開きたいが、運営の人手が足りない</div><div>店頭の案内や接客の質をもっと上げたい</div><div>現場で活躍できるスタッフを育てたい</div></div>
+<p class="answer">その課題、<b>合同会社Astrelia</b>が現場から一緒に解決します。</p></div></section>
+
+<section class="band" id="reasons"><div class="wrap"><p class="kicker">選ばれる理由</p><h2>現場で培った力と、<br>誠実な対応を大切に。</h2>
+<div class="rs">
+<article><span class="no">01 / SALES</span><h3>ニーズを捉え、成果につなげる提案力</h3><p>料金や利用状況、ご家族の使い方まで丁寧に伺い、お客様に合った選択肢をわかりやすくご提案します。現場で培った接客力を活かし、納得感のあるご案内と販売成果につなげます。</p></article>
+<article><span class="no">02 / OPERATION</span><h3>状況を読み、現場を動かす運営力</h3><p>会場の特性や来場者の動きを見極め、スタッフ同士が連携して対応します。混雑や状況の変化にも柔軟に動き、取引先・施設・お客様に配慮した円滑なイベント運営を支えます。</p></article>
+<article><span class="no">03 / TRUST</span><h3>一つひとつの仕事に責任を持つ誠実さ</h3><p>ご案内内容や業務ルールを大切に守り、進捗や課題も丁寧に共有します。目の前の成果だけでなく、取引先と長く続く信頼関係を築くことを大切にしています。</p></article>
+</div></div></section>
+
+<section class="band dark" id="services"><div class="wrap"><p class="kicker">事業内容</p><h2>通信の販売現場を支え、<br>人と暮らしのサービスへ。</h2>
+<p class="lead">4つの事業で、販売の現場から人材の育成、ご家庭の暮らしまでお手伝いします。</p>
+<div class="svc">
+<article class="main"><div><span class="no">01 / EVENT</span><h3>イベント運営</h3><p>商業施設などで、携帯電話・通信サービスの販売促進イベントを運営します。お声がけから料金プランや乗り換えのご案内まで、会場の状況に合わせて対応します。</p>
+<ul><li>開催条件のヒアリングとブース構成のご提案</li><li>スタッフの配置と当日の運営</li><li>館内ルールに沿ったお声がけ・ご案内</li></ul></div><img loading="lazy" decoding="async" width="677" height="394" src="images/c6268a405a.webp" alt="商業施設に設けた販売イベントブース"></article>
+<article><span class="no">02 / SALES SUPPORT</span><h3>店舗販売支援</h3><p>携帯電話販売店などの店頭で、商品や料金プランのご案内をサポートします。店舗ごとの運営方針に沿って、接客品質と販売成果の向上を支えます。</p></article>
+<article><span class="no">03 / TRAINING</span><h3>人材育成</h3><p>通信サービスの基礎知識からヒアリング、提案の組み立て方まで、現場で使えるスキルを育てます。ロールプレイや振り返りを通じて、一人ひとりの成長を支援します。</p></article>
+<article style="grid-column:1/-1"><span class="no">04 / CLEANING</span><h3>ホームクリーニング</h3><p>ご家庭の清掃を通じて、快適な暮らしをお手伝いします。ご希望の箇所やお困りごとを伺います。サービス内容や対応エリアはお問い合わせください。</p></article>
+</div></div></section>
+
+<section class="band dark" id="flow"><div class="wrap"><p class="kicker">ご依頼の流れ</p><h2>ご相談から当日の運営まで。</h2>
+<ol class="flow"><li><b>お問い合わせ</b><span>フォーム・お電話・メールでご連絡ください。</span></li><li><b>ヒアリング</b><span>会場・日程・館内ルールやご要望を伺います。</span></li><li><b>ご提案・お見積り</b><span>ブース構成や人員体制、スケジュールをご提案します。</span></li><li><b>準備・スタッフ配置</b><span>備品の手配と、スタッフへの事前共有を行います。</span></li><li><b>当日運営・ご報告</b><span>会場に合わせて運営し、終了後にご報告します。</span></li></ol>
+<p class="note">※一般的な流れです。内容や会場によって前後する場合があります。</p></div></section>
+
+<section class="band gray" id="message"><div class="wrap msg"><div><p class="kicker">代表挨拶</p><h2>人とのつながりを大切に、<br>信頼と価値を築く。</h2>
+<p>合同会社Astrelia（アストレリア）は、「信頼を積み重ね、価値を創り、未来へつなぐ。」という理念のもと、日々の業務に取り組んでおります。</p>
+<p>社名のAstreliaは、ラテン語で「星」を意味する「Astra」と、「信頼する」「頼れる」という意味を持つ英語の「rely」「reliable」から着想を得た造語です。お客様や企業の皆様から信頼される存在でありたい。そして、私たちと関わるすべての方が、それぞれの未来を明るく輝かせていけるように。そのような想いを社名に込めました。</p>
+<p>一つひとつの出会いを大切にし、誠実な仕事を通じて期待に応え続けることが、信頼と新たな価値につながると考えています。これからも仲間とともに挑戦を重ね、皆様と明るい未来を築いてまいります。</p>
+<p>今後とも、合同会社Astreliaをよろしくお願い申し上げます。</p>
+<p class="sign">合同会社Astrelia<br>代表　<b>福井 優星</b></p></div></div></section>
+
+<section class="band dark" id="recruit"><div class="wrap"><a class="btn ghost rback" href="#top">← トップページに戻る</a><p class="kicker">採用情報</p><h2>人と話す仕事を、<br>Astreliaで始めませんか。</h2>
+<p class="lead">人と話すことが好きな方、接客やイベント運営に挑戦したい方を募集しています。ビジネスマナーやスマートフォンの基礎知識から、先輩がサポートします。経験を積んで、リーダーやイベント責任者を目指せます。</p>
+<div class="tags rtags"><span>未経験歓迎</span><span>研修・現場サポートあり</span><span>新卒・第二新卒歓迎</span></div>
+<div class="perks"><article><span class="no">01</span><h3>知識ゼロから始められる研修</h3><p>入社後はビジネスマナーやスマホの基礎知識から。現場デビューまで、先輩がしっかりサポートします。</p></article>
+<article><span class="no">02</span><h3>一生使える「伝える力」</h3><p>年代もお悩みもさまざまなお客様との会話を通じて、どの業界でも通用するコミュニケーション力が身につきます。</p></article>
+<article><span class="no">03</span><h3>頑張りがきちんと評価される</h3><p>年次ではなく取り組みを見て評価。早い段階からリーダーやイベント責任者に挑戦するチャンスがあります。</p></article></div>
+<h3 class="sub">イベントスタッフの1日（例）</h3>
+<ol class="day"><li><b>9:30</b>出社・朝礼<span>当日の目標を共有</span></li><li><b>10:00</b>ブース準備<span>会場の設営</span></li><li><b>11:00</b>接客・ご案内<span>お客様のご相談に対応</span></li><li><b>15:00</b>休憩・情報共有<span>チームで作戦会議</span></li><li><b>18:30</b>振り返り・退勤<span>日報で成果を確認</span></li></ol>
+<p class="note">※会場や働き方によって変わります。</p>
+<h3 class="sub">募集要項</h3>
+<div class="jobs">
+<article><h3>正社員</h3><dl><dt>仕事内容</dt><dd>携帯販売・イベント運営・店舗支援など</dd><dt>給与</dt><dd>月給250,000円〜550,000円<br><small>経験・能力・実績を考慮。固定残業代10時間分を含み、超過分は別途支給。</small></dd><dt>勤務地</dt><dd>埼玉・東京・千葉・神奈川を中心とした首都圏</dd><dt>勤務時間・休日</dt><dd>10:00〜19:00（休憩60分）／シフト制<br><small>休日はシフトにより決定。配属先により異なる場合があります。</small></dd><dt>待遇</dt><dd>社会保険・交通費・昇給・賞与・有給休暇・研修・役職手当</dd></dl><a class="btn" href="#contact">正社員に応募する →</a></article>
+<article><h3>アルバイト</h3><dl><dt>仕事内容</dt><dd>イベントスタッフ・販売サポートなど</dd><dt>給与</dt><dd>時給1,600円〜<br><small>経験・能力を考慮して決定。</small></dd><dt>勤務地</dt><dd>埼玉・東京・千葉・神奈川を中心とした首都圏</dd><dt>勤務</dt><dd>シフト制。土日祝中心のイベント勤務、または店舗勤務</dd><dt>待遇</dt><dd>交通費・昇給・有給休暇・研修<br><small>社会保険は加入条件を満たす場合。</small></dd></dl><a class="btn" href="#contact">アルバイトに応募する →</a></article>
+<article><h3>業務委託</h3><dl><dt>仕事内容</dt><dd>携帯販売促進イベントの運営・販売業務など</dd><dt>報酬</dt><dd>案件ごとに決定（日当・成果報酬など）<br><small>経験・実績を考慮して決定。</small></dd><dt>勤務地</dt><dd>埼玉・東京・千葉・神奈川を中心とした首都圏</dd><dt>稼働日・時間</dt><dd>案件ごとに相談。土日祝中心のイベント稼働</dd><dt>サポート</dt><dd>研修・現場サポートあり</dd></dl><a class="btn" href="#contact">業務委託に応募する →</a></article></div>
+<p class="note">※掲載条件の詳細は、応募前にお問い合わせください。</p>
+<h3 class="sub">選考の流れ</h3>
+<ol class="sel"><li>お問い合わせ・応募</li><li>会社説明（カジュアル面談）</li><li>面接</li><li>内定</li></ol>
+<p class="lead" style="margin-top:18px">まずは話を聞くだけでもOK。担当者から、折り返しご連絡します。</p>
+</div></section>
+
+<section class="band" id="company"><div class="wrap area"><img loading="lazy" decoding="async" width="502" height="502" src="images/4edeb31989.webp" alt="夕暮れの都心のオフィス街"><div><p class="kicker">会社概要</p><h2>信頼を大切に、<br>関わる皆様とともに歩みます。</h2>
+<dl><dt>会社名</dt><dd>合同会社Astrelia（アストレリア）</dd><dt>所在地</dt><dd>〒106-0032<br>東京都港区六本木3丁目16番12号 六本木KSビル5F</dd><dt>設立</dt><dd>2026年1月7日</dd><dt>代表者</dt><dd>福井 優星</dd><dt>事業内容</dt><dd>イベント運営事業・店舗販売支援事業・人材育成事業・ホームクリーニング事業</dd><dt>企業理念</dt><dd>信頼を積み重ね、価値を創り、未来へつなぐ。</dd><dt>対応エリア</dt><dd>埼玉・東京・千葉・神奈川を中心とした首都圏</dd></dl></div></div></section>
+
+<section class="band gray" id="faq"><div class="wrap" style="max-width:860px"><p class="kicker">よくある質問</p><h2>よくあるご質問</h2><div class="faq"><details><summary>どの地域で対応していますか？</summary><p>埼玉・東京・千葉・神奈川を中心とした首都圏で活動しています。それ以外の地域は、内容によってご相談ください。</p></details><details><summary>開催時期や会場が決まっていなくても相談できますか？</summary><p>はい。検討段階からご相談いただけます。会場の条件や開催時期を一緒に整理するところからお手伝いします。</p></details><details><summary>費用はどのくらいかかりますか？</summary><p>会場・期間・人員体制によって変わるため、ヒアリングのうえでお見積りをお出しします。</p></details><details><summary>ホームクリーニングだけの依頼もできますか？</summary><p>はい。ご希望の箇所やお困りごとを伺います。サービス内容や対応エリアはお問い合わせください。</p></details><details><summary>スタッフとして働きたいのですが？</summary><p>正社員・アルバイト・業務委託で募集しています。未経験の方も歓迎です。お問い合わせフォームで「採用について」を選んでご連絡ください。</p></details></div></div></section>
+
+<section class="band dark" id="contact"><div class="wrap contact"><div class="info"><p class="kicker">お問い合わせ</p><h2>まずはお気軽に<br>ご相談ください。</h2>
+<p>取引やイベント開催のご相談、採用応募など、お気軽にご連絡ください。担当者より折り返しご連絡します。</p>
+<span>お電話</span><a class="tel" href="tel:+818022582450">080-2258-2450</a><p>メール：<a id="mail-link" href="#contact">お問い合わせフォーム</a></p></div>
+<form id="cf" novalidate><input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true" autocomplete="off"><div><label for="n">お名前<span class="req">必須</span></label><input id="n" name="お名前" required autocomplete="name" maxlength="100"></div>
+<div><label for="e">メールアドレス<span class="req">必須</span></label><input id="e" name="email" type="email" required autocomplete="email" maxlength="254"></div>
+<div><label for="c">会社名・施設名</label><input id="c" name="会社名・施設名" autocomplete="organization" maxlength="200"></div>
+<div><label for="t">お問い合わせ内容<span class="req">必須</span></label><select id="t" name="お問い合わせ種別" required><option value="">選んでください</option><option>事業内容・販売促進イベントについて</option><option>商業施設・店舗のご担当者さま（開催のご相談）</option><option>採用について（正社員）</option><option>採用について（アルバイト）</option><option>採用について（業務委託）</option><option>スマホ・携帯の相談について</option><option>その他</option></select></div>
+<div><label for="m">詳しい内容<span class="req">必須</span></label><textarea id="m" name="詳しい内容" required maxlength="4000" rows="6"></textarea></div>
+<button class="btn" type="submit">内容を確認して送信する →</button><p class="formmsg" id="fm" role="status"></p><p class="formnote">ご入力いただいた内容は、お問い合わせへの回答とご連絡のためにのみ使用します。送信には外部のフォーム送信サービス（Web3Forms）を経由します。18歳未満の方は、保護者の同意を得たうえでご送信ください。</p></form></div></section>
+</main><footer><div class="wrap"><div class="brand"><img src="images/06b744909d.webp" alt="Astrelia ロゴ" width="56" height="41"><span><b>合同会社Astrelia</b><small>信頼を積み重ね、未来へつなぐ。</small></span></div>
+〒106-0032 東京都港区六本木3丁目16番12号 六本木KSビル5F<br>© 2026 合同会社Astrelia</div></footer>
+
+<script src="assets/app.js" defer></script>
+</body></html>
